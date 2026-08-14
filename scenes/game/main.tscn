@@ -1,0 +1,55 @@
+[gd_scene load_steps=12 format=3 uid="uid://bpk4w0rydlat"]
+
+[ext_resource type="Script" uid="uid://8takmcfayfuh" path="res://scripts/game/game.gd" id="1_game"]
+[ext_resource type="Script" uid="uid://brxojriu5hqb4" path="res://scripts/world/ground_manager.gd" id="2_ground"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/combat/enemy_manager.gd" id="5_enemy_manager"]
+[ext_resource type="Script" path="res://scripts/pickups/pickup_manager.gd" id="6_pickup_manager"]
+[ext_resource type="Script" path="res://scripts/progression/dao_yun_progression.gd" id="7_progression"]
+[ext_resource type="PackedScene" path="res://scenes/ui/meditation_overlay.tscn" id="8_meditation"]
+[ext_resource type="Script" path="res://scripts/progression/jingwei_build.gd" id="9_build"]
+[ext_resource type="Script" path="res://scripts/combat/feather_skill.gd" id="10_skill"]
+[ext_resource type="Script" path="res://scripts/game/combat_stats.gd" id="11_stats"]
+
+[node name="GreyboxGame" type="Node2D" unique_id=1773064002]
+script = ExtResource("1_game")
+
+[node name="Ground" type="Node2D" parent="." unique_id=348157012]
+unique_name_in_owner = true
+script = ExtResource("2_ground")
+
+[node name="Entities" type="Node2D" parent="." unique_id=1940688525]
+
+[node name="Enemies" type="Node2D" parent="Entities" unique_id=365253858]
+unique_name_in_owner = true
+script = ExtResource("5_enemy_manager")
+
+[node name="Player" parent="Entities" unique_id=787041055 instance=ExtResource("3_player")]
+
+[node name="Pickups" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("6_pickup_manager")
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=1479527377]
+unique_name_in_owner = true
+
+[node name="FeatherSkill" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("10_skill")
+
+[node name="JingweiBuild" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("9_build")
+
+[node name="DaoYunProgression" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("7_progression")
+
+[node name="CombatStats" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("11_stats")
+
+[node name="Hud" parent="." unique_id=1577987194 instance=ExtResource("4_hud")]
+
+[node name="MeditationOverlay" parent="." instance=ExtResource("8_meditation")]

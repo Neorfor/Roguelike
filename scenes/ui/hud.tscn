@@ -1,0 +1,177 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+
+[node name="Hud" type="CanvasLayer"]
+unique_name_in_owner = true
+script = ExtResource("1_hud")
+
+[node name="Margin" type="MarginContainer" parent="."]
+offset_right = 380.0
+offset_bottom = 240.0
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="BattleInfo" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HealthLabel" type="Label" parent="Margin/BattleInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "生命  100 / 100"
+
+[node name="HealthBar" type="ProgressBar" parent="Margin/BattleInfo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(310, 22)
+layout_mode = 2
+show_percentage = false
+value = 100.0
+
+[node name="KillLabel" type="Label" parent="Margin/BattleInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.75, 0.45, 1)
+theme_override_font_sizes/font_size = 20
+text = "击杀  0"
+
+[node name="DaoYunLabel" type="Label" parent="Margin/BattleInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49, 0.96, 0.79, 1)
+theme_override_font_sizes/font_size = 18
+text = "道蕴  0 / 25    悟道 0"
+
+[node name="DaoYunBar" type="ProgressBar" parent="Margin/BattleInfo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(310, 18)
+layout_mode = 2
+show_percentage = false
+max_value = 25.0
+value = 0.0
+
+[node name="BuildLabel" type="Label" parent="Margin/BattleInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.55, 1)
+theme_override_font_sizes/font_size = 15
+text = "精卫路线：尚未选择"
+
+[node name="DensityLabel" type="Label" parent="Margin/BattleInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.76, 0.83, 1)
+theme_override_font_sizes/font_size = 14
+text = "敌群 24 / 目标 58 / 安全 80    1.4只/秒"
+
+[node name="CombatStatsLabel" type="Label" parent="Margin/BattleInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.73, 0.86, 0.91, 1)
+theme_override_font_sizes/font_size = 13
+text = "时间 00:00  DPS 0.0（近5秒 0.0）  保护：正常\n承伤 0 / 0次  觉醒 未觉醒  峰值敌人 24  最低FPS 0"
+
+[node name="Hint" type="Label" parent="Margin/BattleInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.67, 0.74, 1)
+theme_override_font_sizes/font_size = 15
+text = "移动：WASD / 方向键 / 数字小键盘\n灰盒测试：F9/9 立即悟道 / F10/0 注入觉醒资格 / F11 推进1分钟"
+
+[node name="BossPanel" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 340.0
+offset_top = 24.0
+offset_right = -340.0
+offset_bottom = 86.0
+theme_override_constants/separation = 5
+
+[node name="BossHealthLabel" type="Label" parent="BossPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.43, 1)
+theme_override_font_sizes/font_size = 20
+text = "溺亡巨灵  12000 / 12000 · 第一阶段"
+horizontal_alignment = 1
+
+[node name="BossHealthBar" type="ProgressBar" parent="BossPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+show_percentage = false
+max_value = 12000.0
+value = 12000.0
+
+[node name="BossAnnouncement" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -90.0
+offset_right = 250.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 0.76, 0.38, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 34
+text = "溺亡巨灵\n3 秒后降临"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DefeatPanel" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.025, 0.018, 0.035, 0.9)
+
+[node name="Center" type="CenterContainer" parent="DefeatPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Content" type="VBoxContainer" parent="DefeatPanel/Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="EndTitle" type="Label" parent="DefeatPanel/Center/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.42, 0.46, 1)
+theme_override_font_sizes/font_size = 42
+text = "远征失败"
+horizontal_alignment = 1
+
+[node name="DefeatStats" type="Label" parent="DefeatPanel/Center/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "本轮击杀：0"
+horizontal_alignment = 1
+
+[node name="RunStats" type="Label" parent="DefeatPanel/Center/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.86, 0.9, 1)
+theme_override_font_sizes/font_size = 17
+text = "总伤害 0　平均DPS 0\n普通怪 0　精英 0　首领 0"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="DefeatPanel/Center/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "重新开始（Enter / R）"

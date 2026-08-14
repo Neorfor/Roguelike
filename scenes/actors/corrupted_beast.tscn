@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/corrupted_beast.gd" id="1_beast"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_beast"]
+radius = 19.0
+
+[node name="CorruptedBeast" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_beast")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_beast")

@@ -1,0 +1,35 @@
+# Godot generated cache and import data
+.godot/
+.import/
+.mono/
+
+# Local QA renders and runtime-generated reports
+.qa/
+artifacts/combat_stats/
+
+# Exported builds and credentials
+build/
+builds/
+dist/
+export/
+export_credentials.cfg
+*.pck
+
+# Editor and office temporary files
+.idea/
+.vscode/
+.vs/
+~$*
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.user
+*.suo
+*.log
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

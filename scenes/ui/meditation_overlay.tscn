@@ -1,0 +1,85 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/meditation_overlay.gd" id="1_overlay"]
+
+[node name="MeditationOverlay" type="CanvasLayer"]
+unique_name_in_owner = true
+process_mode = 3
+layer = 20
+script = ExtResource("1_overlay")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.015, 0.025, 0.035, 0.92)
+
+[node name="Margin" type="MarginContainer" parent="Backdrop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 55
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 55
+
+[node name="Content" type="VBoxContainer" parent="Backdrop/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Backdrop/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 1, 0.92, 1)
+theme_override_font_sizes/font_size = 38
+text = "悟道"
+horizontal_alignment = 1
+
+[node name="MeditationNumber" type="Label" parent="Backdrop/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.85, 0.78, 1)
+theme_override_font_sizes/font_size = 20
+text = "第 1 次悟道"
+horizontal_alignment = 1
+
+[node name="Options" type="HBoxContainer" parent="Backdrop/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Option0" type="Button" parent="Backdrop/Margin/Content/Options"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 330)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "选项一"
+autowrap_mode = 2
+
+[node name="Option1" type="Button" parent="Backdrop/Margin/Content/Options"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 330)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "选项二"
+autowrap_mode = 2
+
+[node name="Option2" type="Button" parent="Backdrop/Margin/Content/Options"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 330)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "选项三"
+autowrap_mode = 2
+
+[node name="Notice" type="Label" parent="Backdrop/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.67, 0.74, 1)
+theme_override_font_sizes/font_size = 16
+text = "选择后立即生效；已满级的卡牌不会再次出现。"
+horizontal_alignment = 1
